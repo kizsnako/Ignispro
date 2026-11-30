@@ -1,14 +1,25 @@
 <div align="center">
 
-# 🔥 Ignis — Streamlit викторина аренасы
+# 🔥 Ignis (Ignispro) — Streamlit викторина аренасы
 
-**Интерактивная аркадная викторина по Python & Streamlit на казахском языке (кириллица) с реальным временем на Socket.io, Соло-режимом, Классическим мультиплеером и режимом на выживание «Блиц-арена 🔥».**
+**Интерактивная аркадная викторина по Python & Streamlit на казахском языке (кириллица) с мультиплеером в реальном времени на Socket.io, Соло-режимом, Классической ареной и режимом на выживание «Блиц-арена 🔥».**
 
 ![Next.js](https://img.shields.io/badge/Next.js_15-0D0F14?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-0D0F14?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-0284C7?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_v4-0D0F14?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)
 ![Socket.io](https://img.shields.io/badge/Socket.io_4-FF5E1A?style=for-the-badge&logo=socketdotio&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma_+_SQLite_WAL-00E676?style=for-the-badge&logo=prisma&logoColor=061A0E)
+![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+
+<p>
+  <a href="#-скриншоты-интерфейса">Скриншоты</a> •
+  <a href="#-возможности">Возможности</a> •
+  <a href="#-стек-технологий">Стек</a> •
+  <a href="#-нагрузочный-тест">Нагрузочный тест</a> •
+  <a href="#-быстрый-запуск">Запуск</a> •
+  <a href="#-структура-репозитория">Структура</a>
+</p>
 
 </div>
 
@@ -62,7 +73,19 @@
 
 ---
 
-## 📊 Нагрузочный тест (`npm run test:load`)
+## 🧱 Стек технологий
+
+| Слой | Технологии |
+| :--- | :--- |
+| **Frontend** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lucide, PrismJS, Canvas Confetti |
+| **Backend** | Node.js >= 22.12, Express 5, Socket.io 4, Zod, `express-rate-limit` |
+| **База данных** | Prisma 7 + SQLite (`better-sqlite3`, режим WAL) |
+| **Тестирование** | Node `tsx --test`, Vitest, нагрузочный скрипт `load-test.ts` |
+| **Деплой** | Docker Compose (`igniska-back`, `igniska-front`, `nginx:alpine`), systemd + Nginx (`deploy/deploy.sh`) |
+
+---
+
+## 📊 Нагрузочный тест
 
 Проверено на **50 одновременных игроках** (50 ботов в одной комнате, 5 раундов, двойные клики и реконнекты посреди игры):
 
@@ -76,36 +99,27 @@
 
 ---
 
-## 📁 Структура репозитория
+## 🚀 Быстрый запуск
 
-```text
-igniska/
-├── kah-back/                 # Express 5 + Socket.io 4 + Prisma + SQLite (WAL)
-│   ├── prisma/               # Схема БД и банк из 50 вопросов на казахском
-│   ├── scripts/              # Нагрузочный тест (load-test.ts) и рой ботов (bot-swarm.ts)
-│   ├── src/                  # REST-роуты, RoomManager, BlitzMatch, Socket.io
-│   ├── tests/                # 43 юнит- и интеграционных теста
-│   └── API_CONTRACT.md       # Полный контракт REST + Socket.io
-├── kah-front/                # Next.js 15 (App Router) + Tailwind v4 + Framer Motion
-│   └── src/
-│       ├── app/              # /, /solo, /room/[pin], /leaderboard
-│       ├── components/       # Lobby, SoloGame, MultiplayerRoom, BlitzArena, FriendsPanel
-│       ├── context/          # AppContext (синглтон Socket.io + сессия)
-│       └── lib/              # config.ts, api.ts, socket.ts, sound.ts, topics.ts
-└── docs/screenshots/         # Скриншоты интерфейса
+### Вариант 1: Docker Compose
+
+```bash
+git clone https://github.com/kizsnako/Ignispro.git
+cd Ignispro
+docker compose up -d --build
 ```
 
----
+По умолчанию стек поднимается за Nginx-прокси на `127.0.0.1:3180`. При необходимости обновите `CORS_ORIGINS` и `NEXT_PUBLIC_API_URL` / `NEXT_PUBLIC_SOCKET_URL` в [`docker-compose.yml`](docker-compose.yml).
 
-## 🚀 Быстрый запуск (Ubuntu / Linux / Windows)
+### Вариант 2: Локальный запуск (Linux / macOS / Windows)
 
 Требуется **Node.js >= 22.12**.
 
-### 1. Бэкенд (`kah-back`)
+#### 1. Бэкенд (`kah-back`)
 ```bash
 cd kah-back
 cp .env.example .env
-# В .env укажите CORS_ORIGINS (например: http://localhost:3001 или ваш домен)
+# В .env укажите CORS_ORIGINS (например: http://localhost:3001)
 
 npm install
 npm run db:generate
@@ -120,11 +134,11 @@ npm run build
 npm start
 ```
 
-### 2. Фронтенд (`kah-front`)
+#### 2. Фронтенд (`kah-front`)
 ```bash
 cd kah-front
 cp .env.example .env.local
-# В .env.local укажите NEXT_PUBLIC_API_URL=http://localhost:3000 (или URL вашего сервера)
+# В .env.local укажите NEXT_PUBLIC_API_URL=http://localhost:3000
 
 npm install
 
@@ -136,4 +150,47 @@ npm run build
 npm start
 ```
 
-> **Для деплоя за Nginx:** в `location /socket.io/` обязательно добавьте `proxy_http_version 1.1;`, `proxy_set_header Upgrade $http_upgrade;` и `proxy_set_header Connection "upgrade";`.
+### Вариант 3: Автодеплой на VPS (systemd + Nginx)
+
+```bash
+sudo DOMAIN=quiz.example.com bash deploy/deploy.sh
+```
+
+> **Для ручной настройки Nginx:** в `location /socket.io/` обязательно добавьте `proxy_http_version 1.1;`, `proxy_set_header Upgrade $http_upgrade;` и `proxy_set_header Connection "upgrade";`.
+
+---
+
+## 🧪 Тестирование
+
+```bash
+cd kah-back
+npm test                # Юнит- и интеграционные тесты (tsx + vitest)
+npm run test:multiplayer # Мультиплеерные тесты (vitest)
+npm run test:load       # Нагрузочный тест на 50 ботов
+npm run validate:questions # Валидация банка вопросов
+```
+
+---
+
+## 📁 Структура репозитория
+
+```text
+Ignispro/
+├── kah-back/                 # Express 5 + Socket.io 4 + Prisma + SQLite (WAL)
+│   ├── prisma/               # Схема БД и банк из 50 вопросов на казахском
+│   ├── scripts/              # Нагрузочный тест (load-test.ts) и рой ботов (bot-swarm.ts)
+│   ├── src/                  # REST-роуты, RoomManager, BlitzMatch, Socket.io
+│   ├── tests/                # 43 юнит- и интеграционных теста
+│   ├── Dockerfile            # Контейнер бэкенда
+│   └── API_CONTRACT.md       # Полный контракт REST + Socket.io
+├── kah-front/                # Next.js 15 (App Router) + Tailwind v4 + Framer Motion
+│   ├── src/
+│   │   ├── app/              # /, /solo, /room/[pin], /leaderboard
+│   │   ├── components/       # Lobby, SoloGame, MultiplayerRoom, BlitzArena, FriendsPanel
+│   │   ├── context/          # AppContext (синглтон Socket.io + сессия)
+│   │   └── lib/              # config.ts, api.ts, socket.ts, sound.ts, topics.ts
+│   └── Dockerfile            # Контейнер фронтенда
+├── deploy/                   # Скрипт деплоя (deploy.sh) и конфиги Nginx
+├── docs/screenshots/         # Скриншоты интерфейса
+└── docker-compose.yml        # Оркестрация backend + frontend + nginx
+```
