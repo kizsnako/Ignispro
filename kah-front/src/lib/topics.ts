@@ -1,10 +1,9 @@
 export type TopicKey =
   | 'all'
-  | 'text_display'
-  | 'input_widgets'
-  | 'data_charts'
-  | 'layout'
-  | 'rerun_model';
+  | 'industry_organization'
+  | 'technology'
+  | 'methods'
+  | 'production';
 
 export interface TopicMeta {
   id: TopicKey;
@@ -23,39 +22,32 @@ export const TOPICS: TopicMeta[] = [
     borderTint: 'border-[#FF5E1A]/40',
   },
   {
-    id: 'text_display',
-    label: 'Мәтін мен тақырыптар',
+    id: 'industry_organization',
+    label: 'Саланы ұйымдастыру',
     color: '#38BDF8',
     bgTint: 'bg-sky-500/15 text-sky-300',
     borderTint: 'border-sky-400/35',
   },
   {
-    id: 'input_widgets',
-    label: 'Дерек енгізу виджеттері',
+    id: 'technology',
+    label: 'Технология негіздері',
     color: '#FF5E1A',
     bgTint: 'bg-[#FF5E1A]/15 text-[#FF8047]',
     borderTint: 'border-[#FF5E1A]/35',
   },
   {
-    id: 'data_charts',
-    label: 'Деректер, кестелер мен графиктер',
+    id: 'methods',
+    label: 'Зерттеу әдістері',
     color: '#00E676',
     bgTint: 'bg-[#00E676]/15 text-[#00E676]',
     borderTint: 'border-[#00E676]/35',
   },
   {
-    id: 'layout',
-    label: 'Интерфейсті орналастыру',
+    id: 'production',
+    label: 'Өндірістік үдеріс',
     color: '#FFB800',
     bgTint: 'bg-[#FFB800]/15 text-[#FFB800]',
     borderTint: 'border-[#FFB800]/35',
-  },
-  {
-    id: 'rerun_model',
-    label: 'Скрипттің қайта орындалу моделі',
-    color: '#F43F5E',
-    bgTint: 'bg-rose-500/15 text-rose-400',
-    borderTint: 'border-rose-400/35',
   },
 ];
 

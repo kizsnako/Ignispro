@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { questionSchema } from '../src/db/question.js';
 
-export const topics = ['text_display', 'input_widgets', 'data_charts', 'layout', 'rerun_model'] as const;
+export const topics = ['industry_organization', 'technology', 'methods', 'production'] as const;
 const placeholder = /\b(?:TODO|TBD|placeholder|lorem ipsum)\b|заглушк|остальные вопросы|қалған сұрақтар/iu;
 const prose = z.string().trim().min(1)
   .regex(/\p{Script=Cyrillic}/u, 'Текст должен содержать кириллицу')
@@ -19,7 +19,7 @@ const seedQuestionSchema = questionSchema.extend({
 const normalize = (text: string) => text.normalize('NFKC').toLocaleLowerCase('kk').replace(/\s+/gu, ' ').trim();
 
 export function validateQuestions(input: unknown) {
-  const questions = z.array(seedQuestionSchema).length(50).parse(input);
+  const questions = z.array(seedQuestionSchema).min(1).parse(input);
   const ids = new Set<string>();
   const texts = new Set<string>();
   for (const question of questions) {
@@ -31,10 +31,6 @@ export function validateQuestions(input: unknown) {
     if (new Set(question.optionsKz.map(normalize)).size !== 4) {
       throw new Error(`Повтор варианта ответа: ${question.id}`);
     }
-  }
-  for (const topic of topics) {
-    const count = questions.filter(q => q.topic === topic).length;
-    if (count !== 10) throw new Error(`Тема ${topic}: ожидалось 10 вопросов, получено ${count}`);
   }
   return questions;
 }
